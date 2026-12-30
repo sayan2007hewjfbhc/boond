@@ -134,6 +134,21 @@ dialog{overflow:auto;scrollbar-width:none}dialog hr{border:0;height:1px;backgrou
 
 /* ---- first run ---- */
 .steps{margin:0;padding:0 0 0 22px;display:grid;gap:10px;font-weight:500}dialog form>.link{justify-self:center}
-@media(max-width:760px){.stage{height:min(35svh,290px)}.stage canvas{top:30px;height:calc(100% - 30px)}}
 @media(max-width:760px){main.on{grid-template-columns:minmax(0,1fr)}#note{top:calc(10px + env(safe-area-inset-top))}}
 @media(max-width:350px){#home .head #when{font-size:13px}.head h1{font-size:20px}.row .btn{padding:0 10px}}
+/* ---- phone home: numbers on the left, a smaller bike on the right, like the PC ---- */
+@media(max-width:760px){
+ .stage{height:206px}.stage canvas{--pic:246;--cx:.66}.stage::before{background:radial-gradient(46% 52% at 66% 62%,#ffffff24,transparent)}
+ .pct{left:16px;right:auto;top:50%;translate:0 -50%}.pct b{font-size:64px}.pct.long b{font-size:42px}.pct p{font-size:15px;line-height:1.35;margin-top:6px}.pct p>*{display:block}
+}
+@media(max-width:380px){.stage canvas{--pic:222}.pct b{font-size:56px}.pct.long b{font-size:37px}}
+@media(max-width:350px){.stage{height:180px}.stage canvas{--pic:186;--cx:.68}.pct b{font-size:50px}.pct.long b{font-size:33px}.pct p{font-size:13.5px}}
+/* ---- settings ---- */
+.group{display:grid;gap:8px}.group h3{font-size:13.5px;font-weight:600;color:var(--mute);letter-spacing:0;padding-left:16px}
+.set-box{background:#ffffff0a;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.set{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:9px 16px;text-align:left;font-weight:600;transition:background .2s}.set+.set{box-shadow:inset 0 1px var(--line)}button.set:not(:disabled):hover{background:#ffffff0d}.set:disabled{cursor:default}
+.set>span{min-width:0}.set small{display:block;font-size:13.5px;font-weight:500;color:var(--mute);line-height:1.35;overflow-wrap:anywhere}.set svg.i{width:18px;height:18px;color:var(--mute)}
+.sw{flex:none;width:50px;height:30px;border-radius:15px;background:#ffffff24;position:relative;transition:background .25s}.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0006;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+[aria-checked=true] .sw{background:var(--acc)}[aria-checked=true] .sw::after{transform:translateX(20px)}
+.spin svg.i{animation:spin 1s linear infinite}@keyframes spin{to{rotate:360deg}}
+.set:focus-visible{outline-offset:-3px;border-radius:21px}
