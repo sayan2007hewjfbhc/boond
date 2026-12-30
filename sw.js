@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the phone so it opens without internet.
 // Only the app's own files. Money data never goes in here.
-const NAME = 'boond-4f1e72ce5c', FILES = ["./","index.html","config.js","manifest.webmanifest","icons/192.png","icons/512.png","icons/apple.png","assets/app.js","assets/sound.js","assets/base.css","assets/app.css","assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2","assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2"];
+const NAME = 'boond-5555c0b5c6', FILES = ["./","index.html","config.js","manifest.webmanifest","icons/192.png","icons/512.png","icons/apple.png","assets/app.js","assets/sound.js","assets/base.css","assets/app.css","assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2","assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2"];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))
   .then(() => caches.open('boond-prefs')).then(c => c.match('manual')).then(manual => manual ? undefined : self.skipWaiting())));
 self.addEventListener('message', e => { if (e.data === 'now') self.skipWaiting(); });
