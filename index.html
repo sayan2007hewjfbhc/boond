@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#030303">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>Boond</title><link rel="icon" href="icons/icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Boond"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="shell solid">
+  <div class="top"><div class="brand"><span>Boond</span></div><button class="icon" data-act="hide"></button></div>
+  <aside>
+    <div class="brand"><span>Boond</span></div>
+    <nav class="nav" data-nav aria-label="Main"></nav>
+    <hr class="gsep"><div class="nav" id="glist" role="group" aria-label="Your goals"></div>
+    <div class="push"></div><hr>
+    <div class="nav"><button data-act="hide"></button><button data-open="settings" id="set"></button></div>
+  </aside>
+  <main id="home">
+    <div class="head"><h1 id="name"></h1><button class="icon" data-open="edit" aria-label="Edit goal" title="Edit goal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19 4 20ZM14.500 6l3.500 3.500"/></svg></button><span class="mute" id="when"></span></div>
+    <div class="stage"><canvas id="pic" role="img"></canvas><div class="pct"><b><span id="pct">0</span><small>%</small></b><p id="sum"></p></div>
+      <div class="eng" role="group" aria-label="Engine"><button id="ign" aria-pressed="false"><i></i><span>Start engine</span></button><button class="rv" id="rev1">Rev once</button><button class="rv" id="rev">Hold to rev</button><span class="tach" aria-hidden="true"><i></i></span></div></div>
+    <div class="cards"><section class="card" id="bal"></section><section class="card" id="daily"></section>
+      <section class="card boost"><h2 class="txt">Have more today?</h2><p class="txt" id="btxt"></p>
+        <button class="fire" data-open="extra"><span class="note"><canvas></canvas></span>Add extra</button></section></div>
+  </main>
+  <section id="none"><h1>What are you saving for?</h1><p class="mute">Set your first goal and watch it fill up.</p><button class="btn" data-open="start">Set up Boond</button></section>
+  <main id="goals"></main>
+  <main id="activity"></main>
+</div>
+<div class="tabs solid"><nav class="nav" data-nav data-phone aria-label="Main"></nav></div>
+<dialog id="sheet" class="solid" aria-labelledby="sheet-h"></dialog>
+<div id="note"></div>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body></html>
